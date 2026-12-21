@@ -41,6 +41,16 @@ python -m unittest discover -s tests -v
 
 Or install the optional development dependencies and run `pytest`.
 
+## Learning resources
+
+- [Türkçe öğrenme rehberi](docs/TR-README.md)
+- [Staged learning roadmap](docs/26-learning-roadmap.md)
+- [Practice projects](docs/27-practice-projects.md)
+- [Coding exercises](exercises/README.md)
+- [Git basics](docs/28-git-basics.md)
+- [Testing strategy](docs/29-testing-strategy.md)
+- [Contributing](CONTRIBUTING.md)
+
 ## Learning approach
 
 Start with the examples, read the matching implementation, then write a test for a small change. Compare the simple educational implementation with Python's built-in tools and note the differences in complexity and edge-case handling.
