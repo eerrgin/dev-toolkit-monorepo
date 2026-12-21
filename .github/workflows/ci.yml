@@ -5,8 +5,12 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
-  build:
+  test:
+    name: Python ${{ matrix.python-version }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -19,11 +23,13 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install package
-        run: python -m pip install --no-deps .
-      - name: Compile source and tests
-        run: python -m compileall -q src tests
-      - name: Run test suite
+      - name: Install local package without network dependencies
+        run: python -m pip install --no-deps --no-build-isolation .
+      - name: Compile source, examples, and tests
+        run: python -m compileall -q src examples tests
+      - name: Run standard-library test suite
+        env:
+          PYTHONPATH: src
         run: python -m unittest discover -s tests -v
-      - name: Verify package imports
+      - name: Verify installed package imports
         run: python -c "from core import Config, format_bytes; assert Config({'ready': True}).get('ready') is True; assert format_bytes(1024) == '1.0 KB'"
