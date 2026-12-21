@@ -31,9 +31,6 @@ dev = [
     "pytest-cov>=4.0",
 ]
 
-[project.scripts]
-toolkit = "toolkit.cli:main"
-
 [tool.setuptools.packages.find]
 where = ["src"]
 
