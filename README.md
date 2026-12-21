@@ -1,39 +1,50 @@
-# dev-toolkit
+# Dev Toolkit Monorepo
 
-A modular collection of developer utilities written in pure Python.
+An original, dependency-free Python learning project containing practical developer helpers, classic algorithms, data structures, examples, and tests. The repository is designed for students who want to read small implementations, run them, and learn by changing them.
 
 ## Requirements
 
 - Python 3.10 or newer
+- No runtime third-party dependencies
 
-## Installation
+## Install
 
 ```bash
+python -m venv .venv
+# Activate the environment, then:
 python -m pip install -e .
 ```
 
-## Usage
+## Project map
 
-The core package provides configuration, validation, logging, file I/O, path,
-time, environment, text, and formatting helpers.
+- `src/core/` — configuration, validation, logging, file, path, text, and time helpers.
+- `src/commands/` — small reusable utilities for text, JSON, CSV, URLs, hashing, files, and more.
+- `src/algorithms/` — searching, sorting, recursion, number theory, strings, and graph traversal.
+- `src/structures/` — stacks, queues, linked lists, hash tables, trees, heaps, graphs, and tries.
+- `examples/` — runnable beginner-friendly demonstrations.
+- `tests/` — standard-library unit tests.
+- `docs/` — a progressive learning path and topic guides.
 
-```python
-from core import Config, format_bytes, slugify
+## Try an example
 
-settings = Config({"mode": "development"})
-print(settings.get("mode"))
-print(format_bytes(2048))
-print(slugify("Release Notes"))
+```bash
+python examples/04_fizzbuzz.py
+python examples/08_two_sum.py
+python examples/16_graph_bfs.py
 ```
 
-## Development
-
-Run the test suite with:
+## Run tests
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
+Or install the optional development dependencies and run `pytest`.
+
+## Learning approach
+
+Start with the examples, read the matching implementation, then write a test for a small change. Compare the simple educational implementation with Python's built-in tools and note the differences in complexity and edge-case handling.
+
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE). All source code and lessons in this repository are newly written for this project; no third-party code snippets or copied tutorial text are intentionally included.
