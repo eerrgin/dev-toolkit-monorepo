@@ -13,3 +13,8 @@ This directory contains short, original lessons. Work through the foundations fi
 8. [Graphs](08-graphs.md)
 9. [Readable code](09-readable-code.md)
 10. [Contributing](10-contributing.md)
+11. [Learning roadmap](26-learning-roadmap.md)
+12. [Practice projects](27-practice-projects.md)
+13. [Git basics](28-git-basics.md)
+14. [Testing strategy](29-testing-strategy.md)
+15. [Glossary](25-glossary.md)
